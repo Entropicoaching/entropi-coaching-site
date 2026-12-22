@@ -14,8 +14,11 @@ if ('IntersectionObserver' in window && !reduceMotion) {
         obs.unobserve(e.target);
       }
     });
-  }, { threshold: 0.08 });
-  revealElements.forEach(el => obs.observe(el));
+  }, { threshold: 0 });
+  revealElements.forEach(el => {
+    obs.observe(el);
+    el.classList.add('pending');
+  });
 } else {
   revealElements.forEach(el => el.classList.add('visible'));
 }

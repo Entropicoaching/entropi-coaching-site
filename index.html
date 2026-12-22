@@ -45,16 +45,12 @@
     font-size: 0.92rem; color: var(--ink3); line-height: 1.8; max-width: 440px;
     margin-bottom: 2.25rem;
   }
-  .hero-actions { display: flex; align-items: center; gap: 1.5rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
 
   .hero-right { background: var(--bg2); overflow: hidden; position: relative; }
   .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; filter: brightness(0.88); }
   .hero-intro { position: absolute; inset: 0; pointer-events: none; }
   .hero-right.has-intro picture { visibility: hidden; }
-  .reveal { opacity: 1; transform: none; }
-  html { scroll-behavior: auto; }
-  body * { transition: none !important; }
-  .btn-primary:hover { gap: 0.6rem; }
   .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, var(--bg) 0%, transparent 28%), linear-gradient(to top, var(--bg) 0%, transparent 18%); }
 
   /* CRED BAR */
@@ -171,11 +167,23 @@
   .vc-link::after { content: ''; position: absolute; left: -8px; right: -8px; top: -15px; bottom: -15px; }
   .vc-link:hover { color: var(--ink); }
   @media (prefers-reduced-motion: no-preference) {
-    .vc-link .vc-arrow { transition: transform 0.25s ease !important; }
+    .vc-link .vc-arrow { transition: transform 0.25s ease; }
     .vc-link:is(:hover, :focus-visible) .vc-arrow { transform: translateX(4px); }
-    .vc-visual.draw path { stroke-dasharray: 1; animation: draw-path 1.6s ease-in-out; }
-    @keyframes draw-path { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .hero-left { animation: hero-rise 420ms ease-out; }
+    @keyframes hero-rise { from { transform: translateY(12px); } }
+    .drawing path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .drawing circle { opacity: 0; }
+    .drawing.draw path[pathLength] { animation: draw-path 800ms ease-out forwards; }
+    .drawing.draw .lift-start { animation-timing-function: cubic-bezier(.3,0,.4,.95); }
+    .drawing.draw .lift-end { animation: draw-path 900ms cubic-bezier(.45,.05,.35,1) 800ms forwards; }
+    .drawing.draw circle { animation: show-point 180ms ease-out var(--arrival, 0ms) forwards; }
+    .drawing.draw .next-step { animation-delay: 800ms; }
+    .drawing.draw .return-step { animation-delay: 1600ms; }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
+    @keyframes show-point { to { opacity: 1; } }
   }
+  .training-cycle { display: block; width: 100%; max-width: 26rem; margin: 0 0 1.75rem; }
+  .training-cycle text { fill: var(--ink2); font: 11px var(--mono); text-anchor: middle; }
   .vc-visual { border: 1px solid var(--border2); background: var(--bg); padding: 1.25rem 1.5rem 1.5rem; }
   .vc-visual-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink4); margin-bottom: 0.9rem; }
   .vc-visual-top .vc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); display: inline-block; margin-right: 0.45rem; vertical-align: middle; }
@@ -358,12 +366,15 @@
         <line x1="20" y1="50" x2="340" y2="50" stroke="var(--border)" stroke-width="1"/>
         <line x1="20" y1="100" x2="340" y2="100" stroke="var(--border)" stroke-width="1"/>
         <line x1="20" y1="150" x2="340" y2="150" stroke="var(--border)" stroke-width="1"/>
-        <path pathLength="1" d="M175 182 C 150 150, 205 122, 172 96 C 148 72, 200 46, 178 20" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="175" cy="182" r="3.4" fill="var(--amber)"/>
-        <circle cx="172" cy="96" r="3.4" fill="var(--amber)"/>
-        <circle cx="178" cy="20" r="3.4" fill="var(--amber)"/>
-        <circle cx="188" cy="140" r="2.4" fill="var(--amber-dim)"/>
-        <circle cx="164" cy="58" r="2.4" fill="var(--amber-dim)"/>
+        <g stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round">
+          <path class="lift-start" pathLength="1" d="M175 182 C150 150 205 122 172 96"/>
+          <path class="lift-end" pathLength="1" d="M172 96 C148 72 200 46 178 20"/>
+        </g>
+        <g fill="var(--amber)">
+          <circle cx="175" cy="182" r="3.4"/>
+          <circle cx="172" cy="96" r="3.4" style="--arrival: 800ms"/>
+          <circle cx="178" cy="20" r="3.4" style="--arrival: 1700ms"/>
+        </g>
       </svg>
     </div>
   </div>
@@ -457,6 +468,19 @@
     <div class="coaching-left">
       <h2 class="coaching-heading">Individuelt.<br><em>Altid.</em></h2>
       <p class="coaching-body">Jeg er selektiv med hvem jeg arbejder med. Ikke fordi der er begrænsede pladser, men fordi god coaching kræver fuld opmærksomhed. Ansøg, og lad os se om det er det rigtige match.</p>
+      <svg class="training-cycle" viewBox="0 0 330 96" fill="none" aria-hidden="true">
+        <g stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 22H64 M24 15V29 M29 11V33 M53 11V33 M58 15V29"/>
+          <path d="M143 31L155 20 164 25 183 10 M175 10H183V18"/>
+          <path d="M253 11H301V34H253Z M253 18H301 M263 7V14 M291 7V14 M259 24V28 M265 24V28 M271 24V28 M277 24V28 M283 24V28 M289 24V28 M295 24V28"/>
+          <path pathLength="1" d="M77 22H126L121 17L126 22L121 27"/>
+          <path class="next-step" pathLength="1" d="M199 22H238L233 17L238 22L233 27"/>
+          <path class="return-step" pathLength="1" d="M277 65V71Q277 83 265 83H53Q41 83 41 71V65L36 70L41 65L46 70"/>
+        </g>
+        <text x="41" y="55">Træning</text>
+        <text x="163" y="55">Vurdering</text>
+        <text x="277" y="55">Næste træning</text>
+      </svg>
       <a href="afklaring.html" class="btn-primary">Afklar din situation</a>
     </div>
     <div class="coaching-right">
@@ -521,11 +545,16 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!motion.matches && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      observer.disconnect();
-      document.querySelector('.vc-visual').classList.add('draw');
+      for (const entry of entries) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.2) continue;
+        observer.unobserve(entry.target);
+        entry.target.classList.add('draw');
+      }
     }, { threshold: 0.2 });
-    observer.observe(document.querySelector('.vc-visual'));
+    document.querySelectorAll('.vc-visual, .training-cycle').forEach(element => {
+      observer.observe(element);
+      element.classList.add('drawing');
+    });
   }
 
   const hero = document.querySelector('.hero-right[data-intro="true"]');
