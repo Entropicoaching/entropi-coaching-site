@@ -30,29 +30,31 @@
     font-family: var(--mono); font-size: 0.63rem; font-weight: 500;
     letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber);
     margin-bottom: 1.75rem; display: flex; align-items: center; gap: 0.75rem;
-    opacity: 0; animation: fadeUp 0.7s ease forwards 0.15s;
   }
   .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--amber); display: block; flex-shrink: 0; }
   .hero-h1 {
     font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.8rem);
     font-weight: 400; line-height: 1.05; color: var(--ink); margin-bottom: 1.5rem;
-    opacity: 0; animation: fadeUp 0.7s ease forwards 0.3s;
   }
   .hero-h1 em { font-style: italic; color: var(--ink3); display: block; }
   .hero-body {
     font-size: 1rem; color: var(--ink2); line-height: 1.85; max-width: 440px;
     margin-bottom: 1.25rem;
-    opacity: 0; animation: fadeUp 0.7s ease forwards 0.4s;
   }
   .hero-body-2 {
     font-size: 0.92rem; color: var(--ink3); line-height: 1.8; max-width: 440px;
     margin-bottom: 2.25rem;
-    opacity: 0; animation: fadeUp 0.7s ease forwards 0.5s;
   }
-  .hero-actions { display: flex; align-items: center; gap: 1.5rem; opacity: 0; animation: fadeUp 0.7s ease forwards 0.6s; }
+  .hero-actions { display: flex; align-items: center; gap: 1.5rem; }
 
   .hero-right { background: var(--bg2); overflow: hidden; position: relative; }
-  .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; opacity: 0; animation: fadeIn 1.2s ease forwards 0.3s; filter: brightness(0.88); }
+  .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; filter: brightness(0.88); }
+  .hero-intro { position: absolute; inset: 0; pointer-events: none; }
+  .hero-right.has-intro picture { visibility: hidden; }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+  body * { transition: none !important; }
+  .btn-primary:hover { gap: 0.6rem; }
   .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, var(--bg) 0%, transparent 28%), linear-gradient(to top, var(--bg) 0%, transparent 18%); }
 
   /* CRED BAR */
@@ -168,8 +170,12 @@
   .vc-link { position: relative; display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); text-decoration: none; padding-bottom: 0.35rem; border-bottom: 1px solid var(--amber-dim); transition: color 0.15s; }
   .vc-link::after { content: ''; position: absolute; left: -8px; right: -8px; top: -15px; bottom: -15px; }
   .vc-link:hover { color: var(--ink); }
-  .vc-link .vc-arrow { transition: transform 0.2s; }
-  .vc-link:hover .vc-arrow { transform: translateX(4px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .vc-link .vc-arrow { transition: transform 0.25s ease !important; }
+    .vc-link:is(:hover, :focus-visible) .vc-arrow { transform: translateX(4px); }
+    .vc-visual.draw path { stroke-dasharray: 1; animation: draw-path 1.6s ease-in-out; }
+    @keyframes draw-path { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  }
   .vc-visual { border: 1px solid var(--border2); background: var(--bg); padding: 1.25rem 1.5rem 1.5rem; }
   .vc-visual-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink4); margin-bottom: 0.9rem; }
   .vc-visual-top .vc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); display: inline-block; margin-right: 0.45rem; vertical-align: middle; }
@@ -265,7 +271,7 @@
       <a href="coaching.html" class="btn-ghost">Se coachingforløbet</a>
     </div>
   </div>
-  <div class="hero-right">
+  <div class="hero-right" data-intro="false">
     <picture>
       <source srcset="IMG_9985.webp" type="image/webp">
       <img src="IMG_9985.PNG" alt="Marc Schlichting ved IPF Europamesterskab" class="hero-img" loading="eager" width="922" height="2000">
@@ -352,7 +358,7 @@
         <line x1="20" y1="50" x2="340" y2="50" stroke="var(--border)" stroke-width="1"/>
         <line x1="20" y1="100" x2="340" y2="100" stroke="var(--border)" stroke-width="1"/>
         <line x1="20" y1="150" x2="340" y2="150" stroke="var(--border)" stroke-width="1"/>
-        <path d="M175 182 C 150 150, 205 122, 172 96 C 148 72, 200 46, 178 20" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"/>
+        <path pathLength="1" d="M175 182 C 150 150, 205 122, 172 96 C 148 72, 200 46, 178 20" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"/>
         <circle cx="175" cy="182" r="3.4" fill="var(--amber)"/>
         <circle cx="172" cy="96" r="3.4" fill="var(--amber)"/>
         <circle cx="178" cy="20" r="3.4" fill="var(--amber)"/>
@@ -510,6 +516,86 @@
 </footer>
 
 <script src="main.js"></script>
+<script>
+(() => {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!motion.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      document.querySelector('.vc-visual').classList.add('draw');
+    }, { threshold: 0.2 });
+    observer.observe(document.querySelector('.vc-visual'));
+  }
+
+  const hero = document.querySelector('.hero-right[data-intro="true"]');
+  if (!hero) return;
+
+  const overlay = hero.querySelector('.hero-overlay');
+  const connection = navigator.connection;
+  const dataSaver = matchMedia('(prefers-reduced-data: reduce)');
+  const stillOnly = () => motion.matches || dataSaver.matches || connection?.saveData;
+  const frame = new Image();
+  frame.alt = '';
+  frame.className = 'hero-img hero-intro';
+  // Behold det oprindelige billede, hvis slutbilledet ikke kan hentes.
+  frame.onload = () => {
+    function showFrame() {
+      overlay.before(frame);
+      hero.classList.add('has-intro');
+    }
+    if (stillOnly()) return showFrame();
+
+    const video = document.createElement('video');
+    video.className = frame.className;
+    video.setAttribute('aria-hidden', 'true');
+    video.muted = true;
+    video.playsInline = true;
+    video.style.opacity = '0';
+    let finished = false;
+    let timer;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      showFrame();
+      video.pause();
+      video.remove();
+      for (const target of [motion, dataSaver, connection]) {
+        target?.removeEventListener?.('change', checkPreferences);
+      }
+    }
+    function checkPreferences() {
+      if (stillOnly()) finish();
+    }
+    for (const target of [motion, dataSaver, connection]) {
+      target?.addEventListener?.('change', checkPreferences);
+    }
+    video.onended = video.onerror = finish;
+    video.onplaying = () => {
+      if (finished) return;
+      clearTimeout(timer);
+      hero.classList.add('has-intro');
+      video.style.opacity = '1';
+    };
+    video.onwaiting = () => {
+      clearTimeout(timer);
+      timer = setTimeout(finish, 6000);
+    };
+    for (const format of ['webm', 'mp4']) {
+      const source = document.createElement('source');
+      source.type = 'video/' + format;
+      source.src = 'assets/intro/hero-intro.' + format;
+      if (format === 'mp4') source.onerror = finish;
+      video.append(source);
+    }
+    overlay.before(video);
+    timer = setTimeout(finish, 6000);
+    video.play().catch(finish);
+  };
+  frame.src = 'assets/intro/hero-intro-slut.webp';
+})();
+</script>
 <div class="mobile-cta-bar" role="region" aria-label="Hurtig handling"><a href="afklaring.html">Afklar din situation</a></div>
 </body>
 </html>
