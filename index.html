@@ -18,11 +18,11 @@
 <style>
   /* ---- INDEX-SPECIFIC ---- */
   .hero {
-    min-height: 100vh; padding-top: 56px;
+    min-height: 100vh; min-height: 100svh; padding-top: 56px;
     display: grid; grid-template-columns: 52% 48%;
   }
   .hero-left {
-    padding: 4rem 3rem;
+    padding: 2rem 3rem;
     display: flex; flex-direction: column; justify-content: center;
     border-right: 1px solid var(--border);
   }
@@ -48,9 +48,13 @@
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
 
   .hero-right { background: var(--bg2); overflow: hidden; position: relative; }
-  .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; filter: brightness(0.88); }
-  .hero-intro { position: absolute; inset: 0; pointer-events: none; }
-  .hero-right.has-intro picture { visibility: hidden; }
+  /* Foto, video og slutbillede deler felt uden at bestemme rækkens højde. */
+  .hero-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center calc(24% + 10vh); filter: brightness(0.88);
+  }
+  .hero-intro { pointer-events: none; }
+  .hero-right.has-intro picture { opacity: 0; }
   .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, var(--bg) 0%, transparent 28%), linear-gradient(to top, var(--bg) 0%, transparent 18%); }
 
   /* CRED BAR */
@@ -169,7 +173,9 @@
   @media (prefers-reduced-motion: no-preference) {
     .vc-link .vc-arrow { transition: transform 0.25s ease; }
     .vc-link:is(:hover, :focus-visible) .vc-arrow { transform: translateX(4px); }
-    .hero-left { animation: hero-rise 420ms ease-out; }
+    @media (min-width: 901px) {
+      .hero-left { animation: hero-rise 420ms ease-out; }
+    }
     @keyframes hero-rise { from { transform: translateY(12px); } }
     .drawing path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
     .drawing circle { opacity: 0; }
@@ -190,10 +196,30 @@
   .vc-visual svg { width: 100%; height: auto; display: block; }
 
   @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; }
-    .hero-left { padding: 4rem 1.5rem 3rem; }
-    .hero-right { height: 120vw; max-height: 640px; }
-    .hero-img { object-position: center 30%; }
+    .hero {
+      --photo-height: clamp(max(22rem, 53vw), 47vh, 32rem);
+      --photo-height: clamp(max(22rem, 53vw), 47svh, 32rem);
+      grid-template-columns: 1fr; min-height: 0;
+    }
+    .hero-left, .hero-right { grid-area: 1 / 1; }
+    .hero-right { align-self: start; height: var(--photo-height); }
+    .hero-img { object-position: center calc(24% + var(--photo-height) * .12); }
+    .hero-overlay { background: none; }
+    .hero-left {
+      z-index: 1; min-width: 0; padding: 0 1.25rem 3rem; border: 0;
+    }
+    .hero-heading {
+      min-height: var(--photo-height); margin: 0 -1.25rem;
+      padding: 0 1.25rem 1rem; display: flex; flex-direction: column; justify-content: end;
+      background: linear-gradient(to top, var(--bg), rgba(20,20,16,.78) 10.5rem, transparent 14rem);
+    }
+    .hero-eyebrow { margin-bottom: .5rem; letter-spacing: .1em; color: #f2cf93; }
+    .hero-h1 { font-size: clamp(2.8rem, 12vw, 3.2rem); margin: 0; }
+    .hero-h1 em { color: var(--ink2); }
+    .hero-body { line-height: 1.6; margin: .75rem 0 1.25rem; }
+    .hero-actions { gap: 1.25rem; }
+    .hero-body-2 { order: 1; margin: 1.5rem 0 0; }
+    .mobile-cta-bar[hidden] { display: none; }
     .cred-bar { grid-template-columns: 1fr; }
     .cred-item { padding: 1rem 1.5rem; border-right: none; border-bottom: 1px solid var(--border); }
     .stats { grid-template-columns: repeat(2, 1fr); }
@@ -270,8 +296,10 @@
 <!-- HERO -->
 <div class="hero">
   <div class="hero-left">
-    <p class="hero-eyebrow">Individuel styrkeløft-coaching · Roskilde, Danmark</p>
-    <h1 class="hero-h1">Orden i<br><em>kaosset.</em></h1>
+    <div class="hero-heading">
+      <p class="hero-eyebrow">Individuel styrkeløft-coaching · Roskilde, Danmark</p>
+      <h1 class="hero-h1">Orden i<br><em>kaosset.</em></h1>
+    </div>
     <p class="hero-body">Individuel programmering, videoanalyse og løbende vurdering af din træning. Til løftere der vil have et bedre grundlag for den næste beslutning.</p>
     <p class="hero-body-2">Jeg arbejder med atleter fra første stævne til international scene. Arbejdet tager udgangspunkt i din historik, dine løft og den hverdag, træningen skal fungere i.</p>
     <div class="hero-actions">
@@ -539,6 +567,21 @@
   </div>
 </footer>
 
+<div class="mobile-cta-bar" role="region" aria-label="Hurtig handling"><a href="afklaring.html">Afklar din situation</a></div>
+<script>
+(() => {
+  const action = document.querySelector('.hero-actions .btn-primary');
+  const bar = document.querySelector('.mobile-cta-bar');
+  const nav = document.querySelector('nav');
+  function updateBar() {
+    bar.hidden = action.getBoundingClientRect().bottom > nav.getBoundingClientRect().bottom;
+  }
+  updateBar();
+  window.addEventListener('pageshow', updateBar);
+  window.addEventListener('resize', updateBar);
+  window.addEventListener('scroll', updateBar, { passive: true });
+})();
+</script>
 <script src="main.js"></script>
 <script>
 (() => {
@@ -625,6 +668,5 @@
   frame.src = 'assets/intro/hero-intro-slut.webp';
 })();
 </script>
-<div class="mobile-cta-bar" role="region" aria-label="Hurtig handling"><a href="afklaring.html">Afklar din situation</a></div>
 </body>
 </html>
