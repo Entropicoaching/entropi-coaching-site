@@ -42,7 +42,7 @@
     margin-bottom: 1.25rem;
   }
   .hero-body-2 {
-    font-size: 0.92rem; color: var(--ink3); line-height: 1.8; max-width: 440px;
+    font-size: 0.92rem; color: var(--ink2); line-height: 1.8; max-width: 440px;
     margin-bottom: 2.25rem;
   }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
@@ -124,7 +124,10 @@
   .offer-num { font-family: var(--mono); font-size: 0.6rem; font-weight: 500; color: var(--amber); min-width: 1.5rem; padding-top: 0.15rem; }
   .offer-title { font-size: 0.88rem; font-weight: 500; color: var(--ink); margin-bottom: 0.3rem; }
   .offer-price-inline { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--amber); letter-spacing: 0.02em; }
-  .offer-body { font-size: 0.82rem; color: var(--ink3); line-height: 1.65; }
+  .offer-body { font-size: 0.82rem; color: var(--ink2); line-height: 1.65; }
+  @media (min-width: 901px) {
+    .offer-row { flex: 1; display: grid; grid-template-columns: auto 1fr; align-content: center; }
+  }
 
   /* ABOUT */
   .about { background: var(--bg); border-bottom: 1px solid var(--border); }
@@ -232,6 +235,13 @@
     .adaptiv-cta { flex-direction: column; align-items: flex-start; }
     .videocoach-inner { grid-template-columns: 1fr; gap: 2.5rem; }
   }
+  @media (max-width: 600px) {
+    .hero-heading {
+      min-height: calc(var(--photo-height) + 2rem);
+      background: linear-gradient(to top, var(--bg) 2rem, rgba(20,20,16,.78) 12.5rem, transparent 16rem);
+    }
+    .hero-location { display: block; white-space: nowrap; }
+  }
 </style>
 <link rel="canonical" href="https://entropicoaching.dk/">
 <meta property="og:image" content="https://entropicoaching.dk/IMG_9902.jpg">
@@ -297,7 +307,7 @@
 <div class="hero">
   <div class="hero-left">
     <div class="hero-heading">
-      <p class="hero-eyebrow">Individuel styrkeløft-coaching · Roskilde, Danmark</p>
+      <p class="hero-eyebrow"><span>Individuel styrkeløft-coaching · <span class="hero-location">Roskilde, Danmark</span></span></p>
       <h1 class="hero-h1">Orden i<br><em>kaosset.</em></h1>
     </div>
     <p class="hero-body">Individuel programmering, videoanalyse og løbende vurdering af din træning. Til løftere der vil have et bedre grundlag for den næste beslutning.</p>
@@ -384,7 +394,7 @@
       <a class="vc-link" href="https://app.entropicoaching.dk/videocoach.html">Åbn Videocoach <span class="vc-arrow">&rarr;</span></a>
     </div>
     <div class="vc-visual">
-      <div class="vc-visual-top"><span><span class="vc-dot"></span>Stangbane</span><span>fart · m/s</span></div>
+      <div class="vc-visual-top"><span><span class="vc-dot"></span>Stangbane</span></div>
       <svg viewBox="0 0 360 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <line x1="60" y1="10" x2="60" y2="190" stroke="var(--border)" stroke-width="1"/>
         <line x1="120" y1="10" x2="120" y2="190" stroke="var(--border)" stroke-width="1"/>
