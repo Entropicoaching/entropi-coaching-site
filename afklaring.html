@@ -37,11 +37,11 @@
     .clarify-number { display: block; margin-bottom: 2.5rem; color: var(--amber); font: 500 .6rem var(--mono); letter-spacing: .13em; }
     .clarify-card h3 { margin-bottom: .75rem; color: var(--ink); font: 400 1.3rem/1.2 var(--serif); }
     .clarify-card p { color: var(--ink3); font-size: .84rem; line-height: 1.75; }
-    .clarify-decision { display: flex; align-items: end; justify-content: space-between; gap: 2rem; padding: 2.2rem; background: var(--bg3); border: 1px solid var(--border2); border-left: 2px solid var(--amber); }
-    .clarify-decision h2 { margin-bottom: .65rem; color: var(--ink); font: 400 clamp(1.45rem,2.5vw,2rem)/1.15 var(--serif); }
-    .clarify-decision p { max-width: 560px; color: var(--ink3); font-size: .88rem; line-height: 1.75; }
-    .clarify-decision .btn-primary { flex: 0 0 auto; }
-    @media (max-width: 900px) { .clarify-hero { padding: 7.5rem 1.5rem 3.25rem; } .clarify-hero .clarify-inner,.clarify-section { grid-template-columns:1fr; gap:2rem; } .clarify-main { padding:3.5rem 1.5rem 5rem; } .clarify-grid { grid-template-columns:1fr; } .clarify-card { min-height:auto; } .clarify-number { margin-bottom:1.4rem; } .clarify-decision { flex-direction:column; align-items:flex-start; padding:1.6rem; } .clarify-decision .btn-primary { width:100%; justify-content:center; } }
+    .clarify-decision { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; padding: 2.2rem; background: var(--bg3); border: 1px solid var(--border2); border-left: 2px solid var(--amber); }
+    .clarify-decision h2 { margin: 0; color: var(--ink); font: 400 clamp(1.45rem,2.5vw,2rem)/1.15 var(--serif); }
+    .clarify-actions { display: flex; flex-wrap: wrap; gap: .8rem; max-width: 100%; }
+    .clarify-actions .btn-primary { justify-content: center; white-space: normal; }
+    @media (max-width: 900px) { .clarify-hero { padding: 7.5rem 1.5rem 3.25rem; } .clarify-hero .clarify-inner,.clarify-section { grid-template-columns:1fr; gap:2rem; } .clarify-main { padding:3.5rem 1.5rem 5rem; } .clarify-grid { grid-template-columns:1fr; } .clarify-card { min-height:auto; } .clarify-number { margin-bottom:1.4rem; } .clarify-decision { flex-direction:column; align-items:flex-start; padding:1.6rem; } .clarify-actions { width:100%; } .clarify-actions .btn-primary { flex:1 1 13rem; } }
   </style>
 </head>
 <body>
@@ -64,7 +64,7 @@
     <header class="clarify-hero">
       <div class="clarify-inner">
         <div><p class="clarify-kicker">Før du søger</p><h1 class="clarify-title">Er coaching<br><em>det rigtige næste skridt?</em></h1></div>
-        <p class="clarify-lede">Et godt samarbejde starter med en situation, der er værd at se nærmere på. Ikke med et løfte om en hurtig løsning.</p>
+        <p class="clarify-lede">Denne korte tekst hjælper dig med at vurdere, hvornår et program er nok, hvornår det giver mening at søge om coaching, og hvornår du kan vente.</p>
       </div>
     </header>
     <div class="clarify-main">
@@ -81,10 +81,34 @@
         <h2>Hvad en ansøgning<br><em>faktisk er.</em></h2>
         <div class="clarify-copy"><p>En ansøgning er ikke en automatisk opstart. Den er et sted at beskrive din træning, dit mål og det, du har svært ved at vurdere lige nu.</p><p>Derefter vurderer vi begge, om arbejdsformen og forventningerne passer. Hvis de ikke gør, er det også et brugbart svar.</p></div>
       </section>
-      <aside class="clarify-decision"><div><h2>Har du en konkret situation,<br><em>der fortjener en ordentlig vurdering?</em></h2><p>Læs om samarbejdet og brug ansøgningen, hvis du kan se dig selv i arbejdsformen.</p></div><a class="btn-primary" href="coaching.html#ansoeg">Se coachingansøgning</a></aside>
+      <aside class="clarify-decision">
+        <h2>Hvad passer til din træning <em>lige nu?</em></h2>
+        <div class="clarify-actions">
+          <a class="btn-primary" href="programmer.html">Se gratis programmer</a>
+          <a class="btn-primary" href="coaching.html#ansoeg">Gå til ansøgningen</a>
+        </div>
+      </aside>
     </div>
   </main>
-  <footer><div><div class="footer-logo">Entropi<span>.</span></div><div class="footer-tagline">Systematisk styrke · data, disciplin &amp; dybde</div></div><ul class="footer-links"><li><a href="coaching.html">Coaching</a></li><li><a href="resultater.html">Resultater</a></li><li><a href="viden.html">Viden</a></li><li><a href="om.html">Om Entropi</a></li></ul><div class="footer-contact"><div>Marc Schlichting</div><a href="mailto:coach@entropicoaching.dk">coach@entropicoaching.dk</a><div class="footer-meta">Entropi Coaching · CVR 46684443<br><a href="privatliv.html">Privatliv</a> · © 2026</div></div></footer>
+<footer>
+  <div>
+    <div class="footer-logo">Entropi<span>.</span></div>
+    <div class="footer-tagline">Systematisk styrke · data, disciplin &amp; dybde</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="coaching.html">Coaching</a></li>
+    <li><a href="resultater.html">Resultater</a></li>
+    <li><a href="viden.html">Viden</a></li>
+    <li><a href="om.html">Om Entropi</a></li>
+    <li><a href="https://app.entropicoaching.dk">Atletportal</a></li>
+    <li><a href="https://instagram.com/entropicoaching" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+  <div class="footer-contact">
+    <div>Marc Schlichting</div>
+    <a href="mailto:coach@entropicoaching.dk">coach@entropicoaching.dk</a>
+    <div class="footer-meta">Entropi Coaching · CVR 46684443<br><a href="privatliv.html">Privatliv</a> · © 2026</div>
+  </div>
+</footer>
   <script src="main.js"></script>
 </body>
 </html>

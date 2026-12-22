@@ -17,7 +17,7 @@
   /* ---- COACHING-SPECIFIC ---- */
   .offers { padding: 5rem 2.5rem; border-bottom: 1px solid var(--border); background: var(--bg2); }
   .offers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); }
-  .offer-card { background: var(--bg2); padding: 2.5rem 2rem; border-top: 2px solid transparent; transition: border-color 0.2s, background 0.2s; }
+  .offer-card { display: flex; flex-direction: column; background: var(--bg2); padding: 2.5rem 2rem; border-top: 2px solid transparent; transition: border-color 0.2s, background 0.2s; }
   .offer-card:hover { border-top-color: var(--amber); background: var(--bg3); }
   .offer-num { font-family: var(--mono); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em; color: var(--amber); margin-bottom: 1.25rem; }
   .offer-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.2; }
@@ -26,6 +26,7 @@
   .offer-includes { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
   .offer-include { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.82rem; color: var(--ink3); line-height: 1.5; }
   .offer-include::before { content: '-'; color: var(--amber-dim); flex-shrink: 0; font-family: var(--mono); font-size: 0.75rem; margin-top: 0.05rem; }
+  .offer-card .platform-read { margin-top: auto; padding-top: 1.25rem; align-self: flex-start; }
 
   .process { padding: 5rem 2.5rem; border-bottom: 1px solid var(--border); background: var(--bg); }
   .process-heading { font-family: var(--serif); font-size: clamp(1.8rem, 2.8vw, 2.5rem); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 3rem; }
@@ -50,7 +51,7 @@
   .form-intro-heading { font-family: var(--serif); font-size: clamp(1.8rem, 2.8vw, 2.5rem); font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 1.25rem; }
   .form-intro-heading em { font-style: italic; color: var(--ink3); }
   .form-intro-body { font-size: 0.92rem; color: var(--ink2); line-height: 1.85; margin-bottom: 1.5rem; }
-  .form-route { max-width: 460px; margin-bottom: 1.5rem; color: var(--ink3); font-size: 0.84rem; line-height: 1.75; }
+  .form-route { margin-top: 1.5rem; color: var(--ink3); font-size: 0.84rem; line-height: 1.75; }
   .form-route a { color: var(--amber); text-decoration: none; border-bottom: 1px solid var(--amber-dim); }
   .form-route a:hover, .form-route a:focus-visible { color: var(--ink); }
   .form-note { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; color: var(--ink4); line-height: 1.7; padding-top: 1.25rem; border-top: 1px solid var(--border); }
@@ -175,14 +176,15 @@
       <div class="offer-title">Coaching</div>
       <div class="offer-price">1.000 kr/md</div>
       <div class="offer-discount" style="font-family:var(--mono);font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--amber);margin:-0.4rem 0 0.9rem;">Studerende, aktiv tjeneste &amp; veteran: 500 kr/md (−500 kr)</div>
-      <p class="offer-body">Fuld individuel coaching. Programmering leveres via Entropi-appen med ugentlige check-ins og løbende kontakt. Træner vi i samme forening, suppleres med teknisk feedback i person og stævnecoaching på platformen. Alle atleter får adgang til Entropi-portalen, et personligt dashboard med træningsprogram, træningslog og kosttracking.</p>
+      <p class="offer-body">Fuld individuel coaching. Programmering leveres via Entropi-appen med ugentlige check-ins og løbende kontakt. Træner vi i samme forening, suppleres med teknisk feedback ansigt til ansigt og stævnecoaching på platformen. Alle atleter får adgang til Entropi-appen, et personligt dashboard med træningsprogram, træningslog og kosttracking.</p>
       <div class="offer-includes">
         <div class="offer-include">Individuel programmering via Entropi-appen</div>
         <div class="offer-include">Videoanalyse af squat, bænk og dødløft</div>
         <div class="offer-include">Ugentlige check-ins + løbende chat</div>
         <div class="offer-include">Konkurrencestrategi og forsøgsplanlægning</div>
-        <div class="offer-include">Teknisk feedback i person ved mulighed</div>
+        <div class="offer-include">Teknisk feedback ansigt til ansigt ved mulighed</div>
       </div>
+      <a class="platform-read" href="#ansoeg">Ansøg om coaching</a>
     </div>
     <div class="offer-card">
       <div class="offer-num">02</div>
@@ -195,8 +197,10 @@
         <div class="offer-include">Tilpasset dit niveau og mål</div>
         <div class="offer-include">Peaking, prep eller offseason</div>
       </div>
+      <a class="platform-read" href="#ansoeg">Ansøg om et skræddersyet program</a>
     </div>
   </div>
+  <p class="form-route reveal">Er du i tvivl om, hvad der passer til din træning? <a href="afklaring.html">Afklar din situation</a></p>
 </section>
 
 <!-- PLATFORM -->
@@ -207,7 +211,7 @@
       <h2 class="platform-heading reveal">Min egen<br><em>platform.</em></h2>
     </div>
     <div class="platform-right reveal">
-      <p>Ti år i Google Sheets viste mig præcis, hvor metoden svigtede. Så byggede jeg min egen app, designet til styrkeløft og til den enkelte atlet.</p>
+      <p>Ti år i Google Sheets viste mig præcis, hvor metoden svigtede. Så byggede jeg Entropi-appen, designet til styrkeløft og til den enkelte atlet.</p>
       <p>Den er bygget om dit liv, ikke om en skabelon, og den er nem at gå til, når du står med stangen i hånden.</p>
       <a class="platform-read" href="artikel-hvad-laver-en-coach.html">Læs hvad der sker mellem dine check-ins</a>
     </div>
@@ -229,7 +233,7 @@
     <div class="process-step">
       <div class="step-num">01</div>
       <div class="step-title">Ansøgning</div>
-      <div class="step-body">Udfyld formularen herunder. Jo mere du deler, jo bedre kan jeg vurdere om vi er det rigtige match.</div>
+      <div class="step-body">Udfyld formularen herunder.</div>
     </div>
     <div class="process-step">
       <div class="step-num">02</div>
@@ -271,7 +275,6 @@
       <p class="section-eyebrow reveal">Ansøgning</p>
       <h2 class="form-intro-heading reveal">Fortæl mig<br><em>om dig.</em></h2>
       <p class="form-intro-body reveal">Jo mere du deler, jo bedre kan jeg vurdere om vi er et godt match. Der er ingen rigtige eller forkerte svar. Jeg leder efter løftere der er seriøse om processen, uanset niveau.</p>
-      <p class="form-route reveal">Er du ikke sikker på, om et samarbejde er det rigtige næste skridt? <a href="afklaring.html">Læs først om, hvad en afklaring kan bruges til.</a></p>
       <p class="form-note reveal">Ansøgninger besvares inden for 2-4 hverdage. Jeg er selektiv, ikke alle ansøgninger resulterer i et samarbejde, men alle får et svar.</p>
     </div>
 
